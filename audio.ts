@@ -4,20 +4,11 @@ import { AudioTheme } from './types';
 // Simple synth for game sounds using Web Audio API
 // This avoids the need for external assets for SFX
 let audioCtx: AudioContext | null = null;
-let musicAudio: HTMLAudioElement | null = null;
-let currentTheme: AudioTheme | null = null;
 let isMuted = false;
 
-// Map themes to filenames. 
-// Note: In a real deployment, ensure these files exist in the public folder.
-// If a file is missing, the browser will just fail to load it silently or show a console error, 
-// but the game will continue.
-const MUSIC_TRACKS: Record<AudioTheme, string> = {
-  menu: '/music-menu.mp3',   // Calm, welcoming
-  space: '/music-space.mp3', // Ambient, sci-fi
-  nature: '/music-nature.mp3', // Birds, wind, soft acoustic
-  fun: '/music-fun.mp3'      // Upbeat, energetic
-};
+// Background music is intentionally not used: no tracks are shipped with the
+// build, and requesting missing files only produced 404s. All sound is
+// synthesised (see playSnap / playVictory / playClick below).
 
 const getCtx = () => {
   if (!audioCtx) {
@@ -31,50 +22,14 @@ export const initAudio = () => {
   if (ctx.state === 'suspended') {
     ctx.resume();
   }
-  
-  // Initialize music element if not exists
-  if (!musicAudio) {
-    musicAudio = new Audio();
-    musicAudio.loop = true;
-    musicAudio.volume = 0.3;
-  }
 };
 
-export const playBackgroundMusic = (theme: AudioTheme) => {
-  if (!musicAudio) initAudio();
-  if (!musicAudio) return;
-
-  // If the requested theme is already playing, do nothing
-  if (currentTheme === theme && !musicAudio.paused) return;
-
-  currentTheme = theme;
-  const src = MUSIC_TRACKS[theme] || MUSIC_TRACKS['menu'];
-  
-  // Update source
-  // Note: changing src pauses the audio automatically
-  const wasPlaying = !musicAudio.paused;
-  musicAudio.src = src;
-
-  if (!isMuted) {
-      musicAudio.play().catch(e => {
-          // Auto-play policies might block this if no user interaction yet
-          console.log("Music play blocked or file missing:", e);
-      });
-  }
+export const playBackgroundMusic = (_theme: AudioTheme) => {
+  // No-op: music tracks are not part of the build.
 };
 
 export const toggleMute = (mute: boolean) => {
     isMuted = mute;
-    if (musicAudio) {
-        if (mute) {
-            musicAudio.pause();
-        } else {
-            // If unmuting, resume current track
-            if (currentTheme && musicAudio.src) {
-                musicAudio.play().catch(() => {});
-            }
-        }
-    }
 }
 
 export const playSnap = () => {
