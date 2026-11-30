@@ -245,10 +245,10 @@ export const LevelMap: React.FC<LevelMapProps> = ({ levels, gameState, onSelectL
         
         {/* Header HUD - Fixed */}
         <header className="absolute top-0 z-30 w-full p-4 pointer-events-none">
-            <div className="max-w-md mx-auto flex justify-between items-start pointer-events-auto">
+            <div className="max-w-md mx-auto flex justify-between items-start">
                 <button 
                     onClick={() => { playClick(); onOpenInfo(); }}
-                    className="w-12 h-12 bg-white rounded-full shadow-lg border-2 border-slate-100 text-slate-400 hover:text-blue-500 active:scale-95 transition-transform flex items-center justify-center"
+                    className="pointer-events-auto w-12 h-12 bg-white rounded-full shadow-lg border-2 border-slate-100 text-slate-400 hover:text-blue-500 active:scale-95 transition-transform flex items-center justify-center"
                 >
                     <Info size={24} />
                 </button>
@@ -260,7 +260,7 @@ export const LevelMap: React.FC<LevelMapProps> = ({ levels, gameState, onSelectL
                     </div>
                 </div>
 
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col gap-2 pointer-events-auto">
                      {/* Challenge Mode Toggle */}
                      <button 
                         onClick={(e) => { e.stopPropagation(); playClick(); onToggleChallengeMode(); }}
