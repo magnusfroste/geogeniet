@@ -8,16 +8,10 @@ let musicAudio: HTMLAudioElement | null = null;
 let currentTheme: AudioTheme | null = null;
 let isMuted = false;
 
-// Map themes to filenames. 
-// Note: In a real deployment, ensure these files exist in the public folder.
-// If a file is missing, the browser will just fail to load it silently or show a console error, 
-// but the game will continue.
-const MUSIC_TRACKS: Record<AudioTheme, string> = {
-  menu: '/music-menu.mp3',   // Calm, welcoming
-  space: '/music-space.mp3', // Ambient, sci-fi
-  nature: '/music-nature.mp3', // Birds, wind, soft acoustic
-  fun: '/music-fun.mp3'      // Upbeat, energetic
-};
+// Background music per theme. None of the files exist in public/, and every page load asked for
+// them (404s in the console and on the network), so no theme has music until a track is added:
+// put the file in public/ and name it here, e.g. menu: '/music-menu.mp3'.
+const MUSIC_TRACKS: Partial<Record<AudioTheme, string>> = {};
 
 const getCtx = () => {
   if (!audioCtx) {
@@ -49,6 +43,7 @@ export const playBackgroundMusic = (theme: AudioTheme) => {
 
   currentTheme = theme;
   const src = MUSIC_TRACKS[theme] || MUSIC_TRACKS['menu'];
+  if (!src) return;   // no track for this theme
   
   // Update source
   // Note: changing src pauses the audio automatically
