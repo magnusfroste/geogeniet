@@ -291,7 +291,7 @@ export const LevelMap: React.FC<LevelMapProps> = ({ levels, gameState, onSelectL
             <div
                 ref={mapRef}
                 className="relative w-full max-w-md sm:max-w-xl mx-auto overflow-hidden"
-                style={{ height: totalHeight }}
+                style={{ height: totalHeight, marginTop: 80 }}
             >
                 {/* World bands: soft sky + rolling hills */}
                 <div className="absolute inset-0 z-0 overflow-hidden">
