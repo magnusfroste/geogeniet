@@ -244,7 +244,7 @@ export const LevelMap: React.FC<LevelMapProps> = ({ levels, gameState, onSelectL
     <div className="h-screen bg-slate-50 flex flex-col items-center overflow-hidden relative">
         
         {/* Header HUD - Fixed */}
-        <header className="absolute top-0 z-30 w-full p-4 pointer-events-none">
+        <header className="absolute top-0 z-30 w-full p-4 pl-24 pointer-events-none">
             <div className="max-w-md mx-auto flex justify-between items-start">
                 <button 
                     onClick={() => { playClick(); onOpenInfo(); }}
