@@ -440,7 +440,7 @@ export const GameBoard: React.FC<GameBoardProps> = ({ level, onComplete, onExit,
       </div>
 
       {/* Top Bar */}
-      <div className="absolute top-0 left-0 right-0 p-4 z-20 flex justify-between items-center pointer-events-none">
+      <div className="absolute top-0 left-0 right-0 p-4 pl-24 z-20 flex justify-between items-center pointer-events-none">
         <button 
           onClick={() => { playClick(); onExit(); }}
           className="pointer-events-auto bg-white/80 backdrop-blur-sm p-3 rounded-full shadow-lg text-slate-700 hover:bg-white transition-transform active:scale-95"
