@@ -152,6 +152,9 @@ export const InfoModal: React.FC<InfoModalProps> = ({ onClose, totalLevels }) =>
                 <p className="text-slate-400 text-xs">
                     Utvecklat med ❤️ för lärande. Version 1.0.
                 </p>
+                <p className="text-slate-400 text-xs mt-2">
+                    <a href="https://www.skolappar.org/app/geogeniet" className="underline">Mer om appen på Skolappar</a>
+                </p>
             </div>
         </div>
       </div>
